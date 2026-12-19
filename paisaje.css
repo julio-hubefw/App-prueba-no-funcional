@@ -1,0 +1,158 @@
+/* Las zonas táctiles siguen las proporciones de cada fondo. */
+#landscape {position:absolute;inset:0;pointer-events:none}
+#landscape button {
+  position:absolute;
+  pointer-events:auto;
+  touch-action:manipulation;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#fox {pointer-events:none}
+#fox button {pointer-events:auto}
+#house {left:4%;top:40%;width:20%;height:33%;border-radius:33%}
+#tree {
+  right:0;
+  top:0;
+  width:29%;
+  height:78%;
+  border-radius:0;
+  clip-path:polygon(42% 0,73% 0,100% 41%,100% 100%,0 100%,0 86%);
+}
+#tree:focus-visible {box-shadow:inset 0 -3px white;background:#ffe29e20}
+@media(max-aspect-ratio:1/1) {
+  #landscape {height:var(--art-height,100%);top:50%;bottom:auto;translate:0 -50%}
+  #house {left:4%;top:49%;width:20%;height:12%}
+  #tree {top:38%;height:27%}
+}
+
+/* Dos ventanas y la chimenea. */
+#house::before,#tree::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+#house::before {
+  background:radial-gradient(ellipse 36% 31% at 54% 72%,#fff7bcdd,#ff982468 52%,transparent),
+             radial-gradient(ellipse 20% 22% at 60% 44%,#fff7bce0,#ff982476 50%,transparent);
+}
+#house span {
+  position:absolute;
+  left:43%;
+  top:6%;
+  translate:-50% -50%;
+  font-size:clamp(15px,3vmin,33px);
+  color:#ffe6b7;
+  text-shadow:0 0 6px #ff8e30,0 0 14px #ff6276;
+  opacity:0;
+  pointer-events:none;
+}
+#house span:nth-child(2) {color:#ffa4ac;animation-delay:.72s}
+#house span:nth-child(3) {animation-delay:1.42s}
+#house.lit span {animation-name:chimney;animation-duration:2.25s;animation-iteration-count:2}
+@keyframes chimney {
+  0% {opacity:0;transform:scale(.2)}
+  22% {opacity:1;transform:translate(-.22em,-1em) scale(.8)}
+  58% {opacity:1;transform:translate(.45em,-2.4em)}
+  100% {opacity:0;transform:translate(-.4em,-4.8em) scale(.6)}
+}
+
+/* Los destellos ascienden desde las ramas hasta la estrella. */
+#tree::before {
+  background:radial-gradient(ellipse 20% 15% at 59% 10%,#fff6b1b0,#ffaf3e42 52%,transparent),
+             radial-gradient(ellipse 42% 50% at 59% 62%,#ffb93644,transparent);
+}
+#tree span {
+  position:absolute;
+  translate:-50% -50%;
+  opacity:0;
+  color:#fff9c9;
+  font:clamp(14px,3vmin,34px)/1 Georgia,serif;
+  text-shadow:0 0 5px white,0 0 11px #ffd754,0 0 20px #ff9d0a;
+  pointer-events:none;
+}
+#tree span:last-child {font-size:clamp(32px,7vmin,78px)}
+#tree.lit span {animation-name:twinkle;animation-duration:1.55s;animation-iteration-count:3}
+@keyframes twinkle {
+  0%,100% {opacity:0;transform:scale(.3)}
+  30% {opacity:1;transform:scale(1.2)}
+  66% {opacity:.65;transform:scale(.7)}
+}
+@media(hover:hover){
+  #landscape button:hover::before {opacity:.42}
+}
+#landscape button.lit::before {opacity:1}
+.title p {text-wrap:balance}
+.title p.note {color:#fff1cb;animation:reveal .35s ease-out}
+@keyframes reveal {from{opacity:.25;transform:translateY(4px)}}
+@media(max-aspect-ratio:1/1) {
+  .title p.note,#farewell {max-width:16em;width:87%;font-size:min(5.4vw,3.35dvh)}
+  #house span {left:36%}
+}
+@media(prefers-reduced-motion:reduce) {
+  #landscape button::before {transition:none}
+  #house.lit span:first-child {opacity:1;transform:translateY(-2em)}
+  #tree.lit span {opacity:.9}
+}
+
+/* La luz queda detrás de los personajes y los controles del paisaje. */
+#sky {
+  position:absolute;
+  inset:0 0 auto;
+  width:100%;
+  height:42%;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  border-radius:0;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#sky:focus-visible {outline:1px dashed #ffedbb;outline-offset:-5px}
+#sky::before {
+  content:"";
+  position:absolute;
+  inset:0 -10%;
+  background:
+    radial-gradient(ellipse 32% 51% at 25% 33%,#8b42ff58,transparent),
+    radial-gradient(ellipse 29% 35% at 74% 65%,#28c7ff38,transparent);
+  opacity:.56;
+}
+#sky svg {
+  position:absolute;
+  width:clamp(66px,18vmin,156px);
+  translate:-50% -50%;
+  pointer-events:none;
+  opacity:0;
+  filter:drop-shadow(0 0 4px #ffb96c) drop-shadow(0 0 9px #ffdc8b);
+}
+.constellation {
+  fill:none;
+  stroke:#ffe5ad;
+  stroke-width:1.3;
+  marker-mid:url(#skyPoint);
+  marker-start:url(#skyPoint);
+}
+#sky.shining svg {opacity:1;animation:wish 3.8s ease both}
+.shining .constellation {transform-origin:center;animation:connect 1.05s ease-out}
+@keyframes connect {
+  from {opacity:0;transform:scale(.72)}
+  to {opacity:1;transform:scale(1)}
+}
+@keyframes wish {
+  0% {opacity:0;transform:scale(.55)}
+  18%,72% {opacity:1;transform:scale(1)}
+  100% {opacity:0;transform:scale(1.1) translateY(-9%)}
+}
+@media(max-aspect-ratio:1/1){
+  #sky {height:49%}
+  #start small {font-size:clamp(9px,2.75vw,14px);letter-spacing:.2em;gap:.8em}
+}
+@media(prefers-reduced-motion:reduce){
+  #sky.shining svg, .shining .constellation {animation:none}
+}

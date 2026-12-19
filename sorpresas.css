@@ -1,0 +1,175 @@
+/* La primera noche */
+#music[hidden],.dream {display:none}
+#welcome,#goodbye,#wishMessage {z-index:1;pointer-events:none}
+#welcome small {font-size:clamp(10px,1.5dvh,16px);letter-spacing:.2em}
+#welcome h1 {font:500 12dvh/1.06 "Dancing Script",cursive;margin:.08em 0 .13em}
+#welcome p {font-size:clamp(16px,2.85dvh,28px);text-wrap:balance}
+#welcome .secretHint {
+  font:italic clamp(15px,2.42dvh,24px)/1.27 Georgia,serif;
+  margin:.38em auto 0;color:#ffe5af;max-width:none;animation:sentence .8s .32s both;
+}
+.secretHint span {color:#ffb1ac}
+@media(min-aspect-ratio:1/1) {
+  #welcome h1 {font-size:10.9dvh}
+  #welcome .secretHint br {display:none}
+}
+.choices {
+  position:absolute;left:50%;translate:-50%;bottom:max(3.5%,env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:98%;
+}
+.choices button {pointer-events:auto;white-space:nowrap;min-height:44px}
+#begin span {margin-right:.35em}
+#silent {background:#0b1039b8;border-color:#fceacf8a;color:#fff4d9;font-weight:400;box-shadow:none;padding-inline:1em}
+.sleeping #fox #gift {pointer-events:none}
+.sleeping .dream {
+  position:absolute;left:74%;top:6%;display:flex;align-items:center;
+  color:#ffebbc;text-shadow:0 1px 6px #101342,0 0 9px #ffb54e;
+  font:italic bold clamp(16px,3.3vmin,38px) Georgia,serif;
+}
+.dream i {animation:doze 3s ease-in-out infinite}
+.dream i:nth-child(2) {translate:10% -65%;font-size:1.2em;animation-delay:.35s}
+.dream i:nth-child(3) {translate:15% -110%;font-size:1.4em;animation-delay:.7s}
+@keyframes doze {0%,100%{opacity:.3;transform:translateY(4px)}50%{opacity:1;transform:translateY(-4px)}}
+.sleeping .blink {opacity:1;animation:none}
+.sleeping .nod {animation:none;transform:rotate(-9deg) translateY(8px)}
+.sleeping #fox .offer,.sleeping .ear,.sleeping .earLeft {animation:none}
+.sleeping .tail {animation-duration:7s}
+#start:not([hidden]) .title,#goodbye:not([hidden]) .title {animation:reveal .9s ease both}
+.waking .nod {animation:wakeUp 1.2s ease-out}
+.waking .blink {animation:wakeEyes 1s ease-out}
+@keyframes wakeEyes {
+  0%,10%,42%,48% {opacity:1}
+  24%,35%,61%,100% {opacity:0}
+}
+@keyframes wakeUp {
+  from {transform:rotate(-9deg) translateY(8px)}
+  68% {transform:rotate(3deg) translateY(-5px)}
+  to {transform:none}
+}
+@media(max-aspect-ratio:1/1){
+  #welcome .title {top:23%}
+  #welcome small {font-size:min(2.78vw,14px);letter-spacing:.16em}
+  #welcome h1 {font-size:min(19vw,11dvh);margin:.17em 0}
+  #welcome p {font-size:min(5.25vw,3.5dvh);max-width:96%}
+  #welcome .secretHint {font-size:min(4.7vw,3dvh);margin-top:.6em}
+  #welcome .secretHint br {display:initial}
+  .choices {bottom:max(4.3%,env(safe-area-inset-bottom))}
+}
+@media(max-width:510px),(max-height:570px) {
+  .choices {gap:7px}
+  .choices button {font-size:clamp(14px,4vw,16px);padding:10px 13px}
+  #silent {padding-inline:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .choices {bottom:1%}
+  #welcome p {font-size:3.5dvh}
+  #welcome small {font-size:2.4dvh}
+  #welcome h1 {font-size:10dvh}
+  #welcome .secretHint {font-size:max(11px,3.2dvh)}
+}
+
+/* Estrella táctil */
+#meteor {
+  --dx:16vw;--dy:17dvh;
+  position:absolute;top:2%;left:4%;z-index:1;
+  width:clamp(56px,8vmin,82px);aspect-ratio:1;
+  border:0;padding:0;background:none;box-shadow:none;touch-action:manipulation;
+  animation:crossing 6.5s ease-in-out forwards;
+}
+#meteor::before {
+  content:"";position:absolute;top:49%;right:50%;width:min(26vw,155px);height:4%;
+  background:linear-gradient(90deg,transparent,#ffcd7e 78%,#fffce6);
+  box-shadow:0 0 10px #ffc14a80;transform-origin:right;transform:rotate(28deg);
+  border-radius:100% 0 0 100%;
+}
+#meteor svg {display:block;filter:drop-shadow(0 0 5px #ffb535) drop-shadow(0 0 13px #ffdb84);animation:beacon 1.4s ease infinite}
+#meteor:focus-visible {animation:none;transform:translate(var(--dx),var(--dy))}
+@keyframes beacon {50% {transform:scale(.72) rotate(16deg)}}
+@keyframes crossing {
+  0%{opacity:0;transform:translate(-9vw,-5dvh)}
+  10%{opacity:1}
+  34%,85%{opacity:1;transform:translate(var(--dx),var(--dy))}
+  100%{opacity:0;transform:translate(calc(var(--dx) + 7vw),calc(var(--dy) + 4dvh))}
+}
+.wishing :is(#start,#end) .title {visibility:hidden}
+#wishMessage {
+  position:absolute;left:50%;top:17%;translate:-50% -50%;
+  width:96%;text-shadow:0 2px 8px #0e062c;animation:reveal .5s both;
+}
+#wishMessage strong,#goodbye h2 {color:#ffe8ad;font:500 6.5dvh/1.14 "Dancing Script",cursive}
+#wishMessage p,#goodbye p {line-height:1.4;text-wrap:balance;font-size:clamp(14px,3.2dvh,30px);max-width:none}
+#wishMessage p {margin-top:.5em}
+@media(max-aspect-ratio:1/1){
+  #meteor {--dx:44vw;--dy:4.7dvh;top:.2%;left:3%}
+  #meteor::before {transform:rotate(13deg)}
+  #wishMessage {top:23%}
+  #wishMessage strong,#goodbye h2 {font-size:min(8.9vw,5.6dvh)}
+  #wishMessage p,#goodbye p {font-size:min(5.1vw,3.3dvh)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #meteor {transform:translate(var(--dx),var(--dy))}
+}
+
+/* El cactus de la carta y del vale */
+.cactus {
+  position:relative;background:transparent;box-shadow:none;border:none;
+  padding:0;flex:none;aspect-ratio:220/235;-webkit-tap-highlight-color:transparent;
+}
+.ticketArt .cactus {position:absolute;height:86%;max-width:84%}
+.ticketArt .cactus img {width:100%;height:100%;position:relative;max-width:none;object-fit:contain}
+.ticketArt::after,.ticketArt::before {pointer-events:none}
+.cactus span,.cactus::after {position:absolute;inset:0;pointer-events:none}
+.cactus::after {
+  content:"";opacity:0;transition:opacity .32s;
+  background:radial-gradient(ellipse 10% 6% at 28% 50%,#ff6067 0%,transparent 100%),
+             radial-gradient(ellipse 10% 6% at 72% 50%,#ff6067 0%,transparent 100%);
+}
+.cactus[aria-expanded=true]::after {opacity:1}
+.cactus[aria-expanded=true] img {animation:none}
+.cactus i {
+  position:absolute;top:33%;left:47%;opacity:0;color:#ff4772;
+  text-shadow:0 1px 3px #fff5d3,0 0 7px #f3447485;font:clamp(17px,3vmin,26px) Georgia,serif;
+  --drift:-170%;
+}
+.cactus i:nth-child(2) {--drift:90%;animation-delay:.24s}
+.cactus i:nth-child(3) {--drift:-25%;animation-delay:.44s}
+.cactus[aria-expanded=true] i {animation-name:flurry;animation-duration:2s;animation-iteration-count:2}
+@keyframes flurry {
+  from {opacity:0;transform:scale(.2)}
+  24% {opacity:1}
+  to {opacity:0;transform:translate(var(--drift),-310%) scale(1.2)}
+}
+#letter .hug,.invitation .hug {
+  text-align:center;margin:.4em auto 1em;padding:.65em .8em;max-width:32em;
+  background:#f7dfc3;color:#871935;border-radius:12px;
+  font:italic clamp(16px,2dvh,19px)/1.35 Georgia,serif;animation:sentence .45s ease-out;
+}
+@media(min-width:650px) and (max-height:610px) {
+  .ticketArt .cactus {width:83%;height:auto;max-height:92%}
+}
+
+/* El saludo de la patita se articula desde la muñeca. */
+.wave,.waving .holding {display:none}
+.waving .wave {
+  display:inline;transform-origin:663px 545px;transform:rotate(18deg);
+  animation:goodbyeWave 3.8s ease-in-out infinite;
+}
+.waving .tilt {transform:rotate(5deg)}
+@keyframes goodbyeWave {
+  0%,100% {transform:rotate(-25deg)}
+  17%,45%,73% {transform:rotate(40deg)}
+  31%,59%,88% {transform:rotate(1deg)}
+}
+#goodbye h2 {margin:.14em 0 .17em}
+#goodbye p span {color:#ffabc0}
+#goodbye .title {top:18%}
+#goodbye p:last-child {animation:sentence .85s .9s both}
+@media(max-aspect-ratio:1/1) {
+  #goodbye .title {top:22%;padding-inline:4%}
+  #goodbye p {max-width:18em;margin:auto}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #goodbye p,#wishMessage p {font-size:3.55dvh}
+  #goodbye h2 {font-size:6dvh}
+}

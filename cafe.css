@@ -1,0 +1,114 @@
+/* El café comparte la nieve del primer plano, fuera del área del regalo. */
+#coffee button {
+  position:absolute;
+  padding:0;
+  background:none;
+  box-shadow:none;
+  border:0;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+
+}
+#coffee button:hover, #coffee button:focus-visible {filter:brightness(1.18)}
+#coffee button::before {
+  content:"";
+  position:absolute;
+  inset:65% -8% -9%;
+  background:radial-gradient(ellipse,#150c37bf,transparent 70%);
+  pointer-events:none;
+}
+#cup {width:min(23vw,31vh,350px);right:6%;bottom:4%}
+#cup {isolation:isolate}
+#cup::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-46% -27% -20% -17%;
+  background:radial-gradient(ellipse,#ffbb46 5%,#ff8318 35%,transparent 70%);
+  opacity:.15;
+  animation:cupHeat 4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes cupHeat {50% {opacity:.25;transform:scale(1.07)}}
+#cup img, #beans svg {
+  position:relative;
+  display:block;
+  width:100%;
+  height:auto;
+  filter:drop-shadow(0 3px 3px #0d103bba);
+}
+#beans {width:min(24vw,36vh,390px);left:4%;bottom:3.5%;min-height:44px}
+#beans::after {
+  content:"✦";
+  position:absolute;
+  color:#ffe4ad;
+  left:24%;
+  top:0;
+  font-size:clamp(14px,2.4vw,32px);
+  text-shadow:0 0 7px #ffbb49;
+  animation:glint 4.6s ease-in-out infinite;
+}
+.steam {
+  position:absolute;
+  pointer-events:none;
+  width:42%;
+  left:35%;
+  bottom:78%;
+  overflow:visible;
+  fill:none;
+  stroke:#fff1eb;
+  stroke-linecap:round;
+  stroke-width:5;
+  opacity:.6;
+  filter:blur(2px);
+}
+.steam path {animation:steam 4.8s ease-in-out infinite;transform-origin:center}
+.steam .wisp {opacity:0;stroke-width:4;animation-name:wisp}
+@keyframes wisp {
+  0%,52% {opacity:0;transform:translate(2px,8px) scale(.7)}
+  70% {opacity:.84;transform:translate(-4px,-7px) scale(.94)}
+  100% {opacity:0;transform:translate(5px,-28px) scale(1.18)}
+}
+.steam path:nth-child(2) {animation-delay:-1.2s}
+.steam path:nth-child(3) {animation-delay:-2.4s}
+.aroma {
+  pointer-events:none;
+  position:absolute;
+  left:56%;
+  bottom:80%;
+  translate:-50%;
+  color:#fff1ce;
+  text-shadow:0 0 10px #ff9a54;
+  font-size:clamp(28px,5vh,64px);
+  opacity:0;
+}
+.warm .aroma {animation:heartSteam 3.4s ease-out}
+.warm .steam {opacity:.28}
+@keyframes heartSteam {
+  0% {opacity:0;transform:scale(.25)}
+  25%,55% {opacity:1;transform:translateY(-92%) scale(1)}
+  100% {opacity:0;transform:translate(28%,-190%) scale(1.2)}
+}
+@keyframes glint {
+  0%,38%,65%,100% {opacity:0;transform:scale(.3)}
+  50% {opacity:1;transform:scale(1)}
+}
+@keyframes steam {
+  0% {transform:translateY(8%);opacity:0}
+  26% {opacity:.8;transform:translate(-9%,-6%) rotate(-4deg)}
+  58% {opacity:.52;transform:translate(8%,-22%) rotate(4deg)}
+  100% {opacity:0;transform:translate(-5%,-48%) scale(1.18)}
+}
+@media(max-aspect-ratio:1/1){
+  #cup {width:min(24vw,15vh);right:1%;bottom:13.5%}
+  #beans {width:min(26vw,18vh);left:1%;bottom:13.5%}
+  .steam {filter:blur(1px)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:700px){
+  #cup, #beans {bottom:15%}
+}
+@media(prefers-reduced-motion:reduce){
+  .warm .aroma {opacity:1;bottom:115%}
+  .steam {opacity:.27}
+}
+#greeting {text-wrap:balance}

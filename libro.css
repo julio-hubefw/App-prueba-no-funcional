@@ -1,0 +1,236 @@
+/* Invitación en la misma hoja de la carta. */
+#openAlbum {
+  display:flex;align-items:center;justify-content:center;gap:.6em;
+  margin:.75em 0 .1em;padding:9px 15px;min-height:44px;
+  font:500 clamp(15px,1.95dvh,18px) Georgia,serif;
+  background:linear-gradient(#224578,#102852);color:#fff2ca;
+  border:1px solid #cfa75c;box-shadow:0 3px 6px #42142b27;
+}
+#openAlbum svg {width:1.4em;stroke:currentColor;fill:none;stroke-width:1.6}
+#openAlbum:disabled {pointer-events:none;cursor:default}
+#familyBook {
+  --blue:#0e2856;--gold:#efc77f;--ink:#402828;
+  --paper:repeating-linear-gradient(49deg,#803c0906 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 50% 42%,#fffbee,#ffefd4 73%,#efd2a2);
+  width:100%;height:100%;max-height:none;max-width:none;
+  color:var(--ink);background:none;border:0;padding:0;
+  overscroll-behavior:contain;text-align:center;
+}
+#familyBook::backdrop {
+  background:radial-gradient(ellipse at 50% 30%,#071844b0,#02091ff7);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+}
+#familyBook[open] {display:flex;flex-direction:column;align-items:center}
+#familyBook button {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#familyBook button:active {opacity:.9}
+.albumBar {
+  width:min(93vw,1000px);display:flex;align-items:center;justify-content:space-between;
+  padding-top:max(2.7dvh,env(safe-area-inset-top));color:#ffdfa7;flex:none;
+}
+.albumBar button {
+  width:44px;height:44px;padding:0;color:#ffe9be;font:23px/1 Georgia,serif;
+  background:#101b4266;box-shadow:none;border:1px solid #efc77f94
+}
+.albumBar span {text-transform:uppercase;letter-spacing:.21em;font:600 clamp(10px,2.7vw,15px) system-ui,sans-serif}
+#albumMusic[aria-pressed=true] {background:#ffe4a9;color:#281743}
+#albumMusic[aria-pressed=true]::before {display:block;content:"";width:5px;height:16px;border-inline:4px solid;margin:auto}
+#albumStage {margin:auto;padding:16px 0 max(25px,env(safe-area-inset-bottom));position:relative}
+.albumCover,.albumSpread {
+  position:relative;isolation:isolate;border:1px solid #eac27e;
+  border-radius:9px 18px 18px 9px;background-color:var(--blue);
+  box-shadow:inset 0 0 0 3px #09203d,inset 0 0 0 4px #e0b965,
+    0 3px #604329,0 5px #e6c699,0 7px #ceb080,0 10px #091c42,0 18px 35px #0008;
+}
+.albumCover {
+  width:min(88vw,51dvh,488px);min-width:180px;padding:0;
+  background-image:linear-gradient(90deg,#04132d,#264278 4%,#061532 6%,transparent 9%),
+    repeating-linear-gradient(60deg,#daaa4708 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at top,#193961,#0b1a39);
+  color:#ffe4ac;font-weight:400;
+}
+@keyframes raiseAlbum {from{transform:rotateY(-13deg) translateY(12px);opacity:0}}
+.albumCover::before {
+  content:"";position:absolute;inset:2.2% 3.6% 2.2% 7%;border:1px solid #e9bd72;
+  border-radius:5px;outline:1px solid #edcc7c66;outline-offset:-4px;
+}
+.coverText {
+  display:block;font:500 clamp(22px,min(8.9vw,5.1dvh),48px)/1.08 "Dancing Script",cursive;
+  margin:8% 0 4% 4%;text-shadow:0 0 12px #ffc15345
+}
+.coverHouse {
+  display:block;position:relative;aspect-ratio:1;width:79%;margin-left:12.4%;
+  background:0 0 / 201% 201% no-repeat;
+}
+#familyBook[open] {--print:url(libro.webp)}
+.coverHouse,.paperPanel {background-image:var(--print)}
+.coverHouse::before {
+  content:"✦";position:absolute;left:50%;top:17%;translate:-50% -50%;color:#fff5d7;
+  font:clamp(25px,6dvh,55px)/1 Georgia,serif;text-shadow:0 0 17px #ffd049;
+  animation:twinkle 3.9s ease infinite;
+}
+.openLabel {
+  display:block;width:max-content;position:relative;margin:4% auto 8%;left:2%;
+  padding:.5em 1.15em;border-radius:27px;background:linear-gradient(#fff1c7,#efc17b);
+  color:#152853;font:600 clamp(14px,2.2dvh,19px) Georgia,serif;
+}
+.openLabel b {margin-left:.25em}
+.albumSpread:not([hidden]) {
+  display:grid;grid-template-columns:1fr 1fr;padding:10px;
+  width:min(94vw,1024px, max(520px,200dvh - 249px));touch-action:pan-y pinch-zoom;
+}
+.albumLeft,.albumRight {
+  position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  min-width:0;background:var(--paper);box-shadow:inset -18px 0 20px -15px #702d1199;
+  padding:5%;border-radius:3px 0 0 5px;
+}
+.albumRight {
+  box-shadow:inset 20px 0 22px -14px #702d1169;border-radius:0 9px 9px 0;
+  gap:8px;justify-content:space-between;padding:6% 8% 5%;
+}
+.albumRight::before {
+  content:"";position:absolute;inset:3% 4%;border:1px solid #b488475c;pointer-events:none;
+}
+.paperArt {width:100%;aspect-ratio:1;position:relative;perspective:1000px}
+.paperPanel {
+  position:absolute;inset:0;transform-origin:center bottom;border-radius:3px;
+  background-size:201.3% 201.3%;box-shadow:0 5px 12px #3b1e0f73;
+  outline:1px solid #c59647;outline-offset:2px;
+}
+.paperPanel.chairs {background-position:100% 0}
+.paperPanel.bells {--print:url(campanas.webp);background-size:100% 100%}
+.paperPanel.stories {background-position:0 100%}
+.paperPanel.hearts {background-position:100% 100%}
+.paperPanel span {
+  position:absolute;translate:-50% -50%;color:#fffde1;text-shadow:0 0 9px #ffbb26;
+  font:clamp(16px,3.6dvh,38px)/1 Georgia,serif;opacity:0;animation:twinkle 3.8s infinite;
+}
+.flourish {display:flex;align-items:center;justify-content:center;gap:.85em;width:84%;color:#af782d;font-size:clamp(13px,2.2dvh,20px)}
+.flourish::before,.flourish::after {content:"";height:1px;flex:1;background:#cca666}
+.albumWords h3 {margin:0 0 .36em;font:500 clamp(26px,4.3vw,45px)/1.13 "Dancing Script",cursive;color:#123563}
+.albumWords p {margin:auto;font:clamp(16px,2.25vw,22px)/1.46 Georgia,serif;max-width:22em;text-wrap:pretty}
+.albumNav {display:grid;grid-template-columns:1fr auto 1fr;width:100%;align-items:center}
+.albumNav button {
+  border:1px solid #dfb978;padding:0 0 4px;width:44px;height:44px;
+  font:30px/1 Georgia,serif;color:#ffe6ae;background:var(--blue);
+  box-shadow:0 2px 5px #3c1e252b,inset 0 0 0 2px #f6e0a836;
+}
+.albumNav button:focus-visible {outline-color:#ad7327}
+.albumNav button:last-child {justify-self:end}
+.albumNav button:last-child.finish {padding:0 .8em;font:bold 14px/1 Georgia,serif;width:auto;white-space:nowrap}
+.albumNo {font:italic 16px Georgia,serif;color:#774125}
+@media(orientation:portrait) {
+  .albumSpread:not([hidden]) {width:min(93vw,515px,max(260px,100dvh - 350px));grid-template-columns:1fr;padding:8px}
+  .albumLeft,.albumRight {box-shadow:none;border-radius:5px 9px 0 0;padding:4% 6% 0}
+  .albumRight {padding:4% 6%;border-radius:0 0 8px 4px;background:linear-gradient(#ffefcf,#fff9ed 37%,#ffefd4)}
+  .albumRight::before {display:none}
+  .flourish {font-size:13px}
+  .albumWords h3 {font-size:clamp(27px,7.6vw,40px);margin-bottom:.23em}
+  .albumWords p {font-size:clamp(16px,2.16dvh,21px);line-height:1.32;text-wrap:balance}
+}
+@media(max-height:700px) and (orientation:portrait) {
+  .albumBar {padding-top:5px}
+  #albumStage {padding:9px 0 19px}
+  .albumSpread:not([hidden]) {width:min(94vw,max(268px,100dvh - 310px))}
+  .albumRight {padding:3% 5%;gap:5px}
+  .flourish {display:none}
+  .albumWords h3 {font-size:24px}
+  .albumWords p {font-size:15px;line-height:1.25}
+}
+@media(max-height:525px) and (orientation:portrait) {
+  .albumSpread:not([hidden]) {width:94vw}
+  .paperArt {width:min(100%,max(120px,100dvh - 303px))}
+}
+@media(max-height:540px) and (orientation:landscape) {
+  .albumBar {padding-top:3px}
+  #albumStage {padding:6px 0 17px}
+  .albumCover {width:max(175px,49dvh);min-width:0}
+  .coverText {font-size:clamp(17px,5dvh,24px)}
+  .openLabel {padding:.4em .8em;font-size:13px}
+  .albumSpread:not([hidden]) {width:min(97vw,max(480px,200dvh - 178px));padding:7px}
+  .albumRight {padding:4% 5%;gap:5px}
+  .flourish {display:none}
+  .albumWords h3 {font-size:clamp(22px,6.5dvh,31px);margin-bottom:.2em}
+  .albumWords p {font-size:clamp(15px,4.4dvh,18px);line-height:1.23}
+}
+
+/* Encuadernación, cantos del papel y luz de la mesa. */
+#familyBook[open]::before {
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 75%,#fac16724,transparent 63%),
+    radial-gradient(1px 1px at 41px 33px,#ffe3a99c,transparent 100%) 0 0/137px 119px,
+    radial-gradient(1.5px 1.5px at 12px 90px,#fffce087,transparent 100%) 0 0/211px 171px;
+}
+.albumBar {position:relative}
+#familyBook[open] #albumStage {animation:raiseAlbum .5s ease-out}
+.albumSpread::before,.albumCover::after {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  inset:100% 4px -10px;border-radius:0 0 15px 8px;
+  background:repeating-linear-gradient(#b38b56 0 1px,#f7dfad 1px 3px);
+  box-shadow:0 3px 0 #0e2450,0 5px 0 #071734,0 16px 19px #02091b9e;
+}
+.albumSpread::before {top:calc(100% - 1px);inset-inline:6px}
+@media(orientation:landscape) {
+  .albumSpread::after {
+    content:"";position:absolute;inset:10px 46%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#6133101a 33%,#3d1c0a4a 48%,#47230791 50%,#8a592a42 52%,transparent);
+  }
+}
+#familyBook .albumRibbon {
+  position:absolute;right:3%;top:-5px;z-index:2;
+  width:clamp(44px,6.6dvh,64px);padding:0;line-height:0;
+  background:none;border:0;border-radius:6px;box-shadow:none;transform-origin:top;
+  filter:drop-shadow(1px 3px 2px #360e174a);
+}
+.albumRibbon svg {width:100%;height:auto}
+.albumRibbon[aria-expanded=true] {transform:translateY(4px) rotate(-4deg)}
+.albumRibbon[aria-expanded=false] svg {animation:ribbonPull 5s ease-in-out infinite}
+@keyframes ribbonPull {0%,11%,100% {transform:none} 5% {transform:translateY(3px)}}
+.albumRibbon:focus-visible {outline-color:#bd8039}
+/* La pregunta y la dedicatoria reservan el mismo espacio. */
+.albumWords {transform-origin:center top;display:grid;width:100%}
+.albumWords p {grid-area:2 / 1;align-self:center}
+.albumWords.question .dedication,.albumWords:not(.question) .prompt {visibility:hidden}
+.albumWords .prompt {font-style:italic}
+.albumWords.question h3 {color:#941c33}
+
+@media(orientation:portrait) {
+  #familyBook .albumRibbon {right:1.5%;width:clamp(44px,5.7dvh,56px)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #familyBook .albumRibbon {right:1%;top:-3px}
+  .albumRibbon svg {height:44px}
+  .albumWords h3 {padding-inline:13px}
+}
+/* El giro solo dura mientras la hoja está en el aire. */
+.pageFlight {
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  overflow:hidden;perspective:1750px;
+}
+.pageHinge,.waitingPage {position:absolute}
+.pageHinge {transform-origin:left center;transform-style:preserve-3d}
+.hingeRight {transform-origin:right center}
+.pageFlight .paperFace:not([hidden]) {
+  position:absolute;inset:0;width:100%;height:100%;min-width:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 12px 25px #1e130e5c;
+}
+.waitingPage > .albumLeft,.waitingPage > .albumRight {height:100%}
+.reverseFace {transform:rotateY(180deg)}
+.foldShadow {
+  position:absolute;inset:0;opacity:0;
+  background:linear-gradient(90deg,#39170482,#9e5f1b30 26%,#411a09ac);
+  transform:translateZ(.5px)
+}
+.pageFlight .paperPanel span,.pageFlight .albumRibbon svg {animation:none}
+.paperPanel {transform-style:preserve-3d}
+.paperPanel i {
+  position:absolute;inset:0;pointer-events:none;
+  background-size:inherit;background-position:inherit;
+  filter:drop-shadow(0 1px 0 #f7c471) drop-shadow(1px 4px 3px #1b050c94)
+}
+.paperPanel i::before {
+  content:"";position:absolute;inset:0;clip-path:var(--edge);
+  background-image:var(--print);background-size:inherit;background-position:inherit;
+}
+.paperPanel span {z-index:1}

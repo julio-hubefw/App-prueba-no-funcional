@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 220 235">
+  <title>Cactus redondito de peluche, en una maceta con un corazón</title>
+  <defs>
+    <radialGradient id="green" cx=".34" cy=".24" r=".79">
+      <stop stop-color="#cbeaa2"/><stop offset=".36" stop-color="#8ccd78"/><stop offset=".76" stop-color="#50a564"/><stop offset="1" stop-color="#226453"/>
+    </radialGradient>
+    <linearGradient id="clay">
+      <stop stop-color="#8f3e30"/><stop offset=".14" stop-color="#d46948"/><stop offset=".35" stop-color="#ffad77"/><stop offset=".71" stop-color="#e57a56"/><stop offset="1" stop-color="#8a322d"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#ffe5a0"/><stop offset=".26" stop-color="#ffa777"/><stop offset="1" stop-color="#bd483a"/>
+    </linearGradient>
+    <radialGradient id="blush"><stop stop-color="#fc8880"/><stop offset="1" stop-color="#ff9f96" stop-opacity="0"/></radialGradient>
+    <pattern id="knit" width="6" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 1Q2 2 3 5Q4 2 6 1" stroke="#ffffdf" stroke-width="1.6" fill="none" opacity=".35"/>
+      <path d="M0 3L3 7L6 3" stroke="#192d26" fill="none" opacity=".25"/>
+    </pattern>
+    <path id="ball" d="M110 23C158 19 194 53 192 99Q193 143 155 160Q108 174 64 160Q25 141 28 97C26 56 60 20 110 23Z"/>
+    <path id="thorn" d="M-5 -3L0 2L4 -4" stroke="#262020" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g id="eye">
+      <ellipse rx="9.7" ry="12" fill="#251919"/>
+      <path d="M-6 5Q0 12 6 4" fill="none" stroke="#a46042" stroke-width="2.4"/>
+      <circle cx="-3" cy="-4" r="3.6" fill="white"/><circle cx="4" cy="2" r="1.7" fill="white"/>
+    </g>
+  </defs>
+  <ellipse cx="110" cy="217" rx="68" ry="9" fill="#402027" opacity=".19"/>
+  <path d="M52 151L64 204Q66 222 110 221T156 204L168 151Z" fill="url(#clay)" stroke="#813a30" stroke-width="3"/>
+  <path d="M55 164L59 180Q109 193 161 180L165 164Z" fill="#692133" opacity=".36"/>
+  <path d="M67 193L70 205Q108 222 150 205L153 193" fill="none" stroke-dasharray="4 4" stroke="#ffe4bc" stroke-width="2.5"/>
+  <path d="M110 208Q80 188 100 184Q106 183 110 190Q117 178 126 187Q132 194 110 208Z" fill="#bd203b" stroke="#fff3cb" stroke-width="2.4"/>
+  <ellipse cx="110" cy="145" rx="66" ry="17" fill="#59322a" stroke="#ffb573" stroke-width="5"/>
+  <use xlink:href="#ball" fill="url(#green)" stroke="#295846" stroke-width="3.5"/>
+  <path d="M80 28Q9 105 75 156M140 28Q211 105 145 156M100 24Q76 54 83 83M120 24Q144 54 137 83" stroke="#1f634d" stroke-opacity=".29" stroke-width="5" fill="none"/>
+  <use xlink:href="#ball" fill="url(#knit)" opacity=".65"/>
+  <path d="M80 28Q9 105 75 156M140 28Q211 105 145 156M100 24Q76 54 83 83M120 24Q144 54 137 83" stroke="#effbb4" stroke-dasharray="4 6" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+  <g stroke="#211e1c" fill="none" stroke-linecap="round" stroke-width="5.2">
+    <path d="M110 25L109 10M79 29L73 16M49 49L39 39M32 77L19 71M28 105L15 104M41 132L30 139M141 29L147 16M171 49L181 39M188 77L201 71M192 105L205 104M179 132L190 139"/>
+  </g>
+  <use xlink:href="#thorn" x="108" y="48"/><use xlink:href="#thorn" x="72" y="51"/><use xlink:href="#thorn" x="148" y="51"/>
+  <use xlink:href="#thorn" x="49" y="81"/><use xlink:href="#thorn" x="171" y="81"/>
+  <use xlink:href="#thorn" x="95" y="72"/><use xlink:href="#thorn" x="125" y="72"/>
+  <ellipse cx="62" cy="118" rx="19" ry="12" fill="url(#blush)"/><ellipse cx="158" cy="118" rx="19" ry="12" fill="url(#blush)"/>
+  <use xlink:href="#eye" x="75" y="101"/><use xlink:href="#eye" x="145" y="101"/>
+  <path d="M97 112Q110 118 123 112Q121 128 110 128T97 112Z" fill="#4c1c1b"/>
+  <path d="M102 122Q110 116 118 122Q110 131 102 122" fill="#ff8a90"/>
+  <path d="M97 112Q110 118 123 112Q121 128 110 128T97 112Z" fill="none" stroke="#271820" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M44 144Q110 163 176 144L174 163Q173 174 110 175T46 163Z" fill="url(#rim)" stroke="#813a30" stroke-width="3"/>
+  <path d="M51 156Q110 173 169 156" stroke="#fff3bf" stroke-dasharray="4 6" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es" id="navidad-jackeline">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un café bajo las estrellas</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Una pequeña sorpresa de Navidad entre luces, nieve y estrellas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un café bajo las estrellas">
+<meta property="og:description" content="Una pequeña sorpresa de Navidad entre luces, nieve y estrellas.">
+<meta property="og:url" content="https://julio-hubefw.github.io/App-prueba-no-funcional/">
+<meta property="og:image" content="https://julio-hubefw.github.io/App-prueba-no-funcional/navidad.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un zorrito blanco con un regalo bajo las estrellas">
+<link rel="preload" as="image" href="movil.webp" media="(max-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="noche.webp" media="(aspect-ratio > 1/1)">
+<link rel="preload" as="image" href="zorrito.webp">
+<link rel="preload" as="image" href="cafe.webp">
+<link rel="icon" type="image/svg+xml" href="cactus.svg">
+<link rel="preload" as="font" href="dancing-script.woff2" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#101541">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="zorrito.css">
+<link rel="stylesheet" href="cafe.css">
+<link rel="stylesheet" href="paisaje.css">
+<link rel="stylesheet" href="regalo.css">
+<link rel="stylesheet" href="musica.css">
+<link rel="stylesheet" href="sorpresas.css">
+<link rel="stylesheet" href="taller.css">
+<link rel="stylesheet" href="libro.css">
+<link rel="stylesheet" href="estrellas.css">
+<script defer src="cuento.js"></script>
+<script defer src="musica.js"></script>
+<script defer src="taller.js"></script>
+<script defer src="libro-3d.js"></script>
+<script defer src="libro.js"></script>
+<script defer src="estrellas.js"></script>
+</head>
+<body>
+<main class="sleeping">
+<button id="sky" aria-label="Dibujar un corazón de estrellas en el cielo">
+  <svg viewBox="-12 -12 124 114" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="skyPoint" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="9" refY="9">
+        <path fill="#fff6c9" d="M9 0Q10 8 18 9Q10 10 9 18Q8 10 0 9Q8 8 9 0"/>
+      </marker>
+    </defs>
+    <path class="constellation" pathLength="1" d="M50 85L16 54L2 31L9 10L31 5L50 21L69 5L91 10L98 31L84 54L50 85"/>
+  </svg>
+</button>
+<button id="openStars" aria-haspopup="dialog" aria-label="Descubrir tu constelación" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M9 28 18 10 29 25 39 14M29 25 24 39" stroke="currentColor" stroke-width="1.3" fill="none"/>
+    <path fill="currentColor" d="M9 21l1.8 5L16 28l-5.2 2L9 35l-2-5-5-2 5-2zM18 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM29 16l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+    <circle fill="currentColor" cx="39" cy="14" r="3"/><circle fill="currentColor" cx="24" cy="39" r="2.5"/>
+  </svg>
+  <span>Tu cielo</span>
+</button>
+<canvas id="snowBack" aria-hidden="true"></canvas>
+<div id="fox">
+  <svg viewBox="0 0 560 500" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="paws">
+        <path d="M375 485H430V492Q466 490 461 529Q470 564 426 569L375 581Z"/>
+      </clipPath>
+      <clipPath id="pad">
+        <path d="M540 307C546 283 543 253 567 249C592 244 612 266 600 294L580 325Q540 344 540 307"/>
+      </clipPath>
+      <clipPath id="rightPaw">
+        <path d="M675 485H617V493Q584 495 587 530Q581 559 618 569L675 581Z"/>
+      </clipPath>
+      <radialGradient id="velvet" cx=".33" cy=".23" r=".78">
+        <stop stop-color="#ff93a1"/>
+        <stop offset=".34" stop-color="#f92e55"/>
+        <stop offset=".86" stop-color="#be103c"/>
+        <stop offset="1" stop-color="#901240"/>
+      </radialGradient>
+      <g id="heart">
+        <path d="M524 630C338 499 467 404 524 480C581 404 710 499 524 630Z"
+              fill="url(#velvet)" stroke="#ffe6ae" stroke-width="4"/>
+        <path d="M454 499Q460 472 484 474" fill="none" stroke="#fff" opacity=".68" stroke-width="8" stroke-linecap="round"/>
+        <path d="M524 509L530 531L549 538L530 544L524 566L518 544L499 538L518 531Z" fill="#ffe6ae"/>
+      </g>
+      <!-- Las cuatro piezas comparten la misma ilustración transparente. -->
+      <image id="sheet" href="zorrito.webp" width="720" height="720"/>
+      <clipPath id="bodyPart"><rect x="373" y="55" width="347" height="300"/></clipPath>
+      <clipPath id="tailPart"><rect y="360" width="355" height="360"/></clipPath>
+      <clipPath id="giftPart"><rect x="370" y="370" width="350" height="350"/></clipPath>
+      <clipPath id="facePart">
+        <path d="M0 0H294L253 115Q285 148 338 173L371 183V335H0Z"/>
+      </clipPath>
+      <clipPath id="earPart"><path d="M240 124L265 44H360V179Q290 164 240 124"/></clipPath>
+      <clipPath id="leftPart"><path d="M79 135Q119 136 172 176L125 227Q76 185 79 135"/></clipPath>
+      <clipPath id="feetPart">
+        <path d="M414 283Q413 244 444 250Q481 252 476 299L468 328H427Z
+                 M543 312Q534 260 565 251Q615 239 599 309L568 332H548Z"/>
+      </clipPath>
+      <radialGradient id="shade">
+        <stop stop-color="#100e39" stop-opacity=".86"/>
+        <stop offset="1" stop-color="#1a1b58" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="fur">
+        <stop stop-color="#f4e1eb"/>
+        <stop offset=".72" stop-color="#e9d6e5"/>
+        <stop offset="1" stop-color="#ead9ec" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glow">
+        <stop stop-color="#fff9bd" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#ffa136" stop-opacity="0"/>
+      </radialGradient>
+      <g id="lid">
+        <ellipse rx="41" ry="29" fill="url(#fur)"/>
+        <path d="M-23 5Q-3 -15 21 5Q-2 -6 -23 5" fill="#351933"/>
+      </g>
+    </defs>
+    <ellipse cx="242" cy="480" rx="289" ry="48" fill="url(#shade)"/>
+    <ellipse cx="280" cy="482" rx="180" ry="23" fill="url(#shade)"/>
+    <g class="tail">
+      <g class="wag">
+        <g transform="translate(-42 -60) scale(.8)">
+          <use href="#sheet" clip-path="url(#tailPart)"/>
+        </g>
+      </g>
+    </g>
+    <g class="breathe">
+      <g transform="translate(-275 129) scale(1.1)">
+        <use href="#sheet" clip-path="url(#bodyPart)"/>
+      </g>
+      <ellipse cx="275" cy="245" rx="155" ry="52" fill="url(#shade)"/>
+      <g class="tilt">
+        <g class="nod">
+          <g transform="translate(48 -42)">
+            <g class="ear"><use href="#sheet" clip-path="url(#earPart)"/></g>
+            <use href="#sheet" clip-path="url(#facePart)"/>
+            <g class="earLeft"><use href="#sheet" clip-path="url(#leftPart)"/></g>
+            <g class="eyes">
+              <g class="blink">
+                <use href="#lid" transform="translate(187 236) rotate(-14)"/>
+                <use href="#lid" transform="translate(279 215) rotate(-14)"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g class="offer">
+      <g transform="translate(-71 4) scale(.67)">
+        <use class="parcel" href="#sheet" clip-path="url(#giftPart)"/>
+        <g class="keepsake">
+          <use class="pulse" href="#heart"/>
+          <use href="#sheet" clip-path="url(#paws)"/>
+          <use class="holding" href="#sheet" clip-path="url(#rightPaw)"/>
+          <g class="wave">
+            <g transform="translate(663 545) scale(1.48) translate(-571 -321)">
+              <use href="#sheet" clip-path="url(#pad)"/>
+            </g>
+          </g>
+        </g>
+        <circle class="light" cx="523" cy="469" r="100" fill="url(#glow)"/>
+      </g>
+    </g>
+    <g transform="translate(-275 129) scale(1.1)">
+      <use href="#sheet" clip-path="url(#feetPart)"/>
+    </g>
+  </svg>
+  <button id="pet" aria-label="Acariciar al zorrito" title="Acaríciame"></button>
+  <button id="gift" aria-label="Recibir el regalo del zorrito" title="Abrir mi regalo"></button>
+  <span class="dream" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+  <span class="love" aria-hidden="true">♥</span>
+</div>
+<div id="landscape">
+  <button id="house" aria-haspopup="dialog" aria-label="Abrir el libro de Jackeline y su abuelita" title="Un libro para las dos">
+    <span aria-hidden="true">♥</span>
+    <span aria-hidden="true">♥</span>
+    <span aria-hidden="true">♥</span>
+  </button>
+  <button id="enterWorkshop" aria-haspopup="dialog" aria-label="Entrar al taller del zorrito" hidden>
+    <span><b aria-hidden="true">✦</b> Taller</span>
+  </button>
+  <button id="tree" aria-label="Encender las luces del árbol y descubrir su mensaje" title="Enciende el árbol"></button>
+</div>
+<canvas id="effects" aria-hidden="true"></canvas>
+<div id="coffee">
+  <button id="cup" aria-label="Un cafecito para Jackeline" title="Un cafecito para Jackeline">
+    <img src="cafe.webp" alt="" width="660" height="440" draggable="false">
+    <svg class="steam" viewBox="0 0 110 100" aria-hidden="true">
+      <path d="M30 98 C5 68 64 64 32 26"/>
+      <path d="M53 97 C25 70 91 47 52 8"/>
+      <path d="M78 98 C53 75 111 58 78 32"/>
+      <path class="wisp" d="M55 43 C51 37 28 26 35 15 Q44 4 55 19 Q66 4 75 15 C82 26 59 37 55 43"/>
+    </svg>
+    <span class="aroma" aria-hidden="true">♡</span>
+  </button>
+  <button id="beans" title="Toca los granos de café" aria-label="Descubrir la sorpresa de los granos de café">
+    <svg viewBox="0 0 280 114" aria-hidden="true">
+      <defs>
+        <radialGradient id="roast" cx=".38" cy=".29" r=".73">
+          <stop stop-color="#cf7837"/><stop offset=".27" stop-color="#92401c"/>
+          <stop offset=".7" stop-color="#511e14"/><stop offset="1" stop-color="#250f22"/>
+        </radialGradient>
+        <linearGradient id="rim" x2=".92" y2=".48">
+          <stop stop-color="#ffc36a"/><stop offset=".36" stop-color="#b0623a"/>
+          <stop offset=".82" stop-color="#492738"/><stop offset="1" stop-color="#acbcee"/>
+        </linearGradient>
+        <g id="bean">
+          <ellipse rx="27" ry="18" fill="url(#roast)" stroke="url(#rim)" stroke-width="1.6"/>
+          <path d="M-25 1C-10 -13 9 10 25 -3C15 14 -11 -6 -25 5Z" fill="#280e0b"/>
+          <path d="M-24 2C-10 -10 11 11 24 -3" stroke="#efae62" stroke-width="1.7" fill="none"/>
+          <path d="M-21 -7Q-15 -16 -2 -15Q-16 -11 -21 -7" fill="#ffcd8d"/>
+          <path d="M-14 7Q-4 4 7 10Q-6 7 -14 7" fill="#de8855"/>
+        </g>
+      </defs>
+      <use href="#bean" transform="translate(29 66) rotate(-35) scale(.82)"/>
+      <use href="#bean" transform="translate(79 38) rotate(24) scale(.95)"/>
+      <use href="#bean" transform="translate(93 85) rotate(-24) scale(1.15)"/>
+      <use href="#bean" transform="translate(143 69) rotate(39) scale(.84)"/>
+      <use href="#bean" transform="translate(194 41) rotate(-13) scale(.72)"/>
+      <use href="#bean" transform="translate(256 25) rotate(-36) scale(.56)"/>
+    </svg>
+  </button>
+</div>
+<div id="nightShade" aria-hidden="true"></div>
+<audio id="song" preload="none" src="le-echare-la-culpa-al-frio.mp3"></audio>
+<button id="music" aria-label="Reproducir Le echaré la culpa al frío" aria-pressed="false">
+  <span aria-hidden="true">♫</span><span id="songHint" aria-hidden="true">Tu canción</span>
+</button>
+<div id="songStatus" role="status"></div>
+<section id="welcome" aria-labelledby="welcomeName">
+  <div class="title">
+    <small>Con cariño y un poquito de café</small>
+    <h1 id="welcomeName">Jackeline</h1>
+    <p>Escondí varias sorpresitas para ti.</p>
+    <p class="secretHint">Toca lo que te dé curiosidad… <br>¡Ojalá las descubras todas! <span aria-hidden="true">♥</span></p>
+  </div>
+  <div class="choices">
+    <button id="begin"><span aria-hidden="true">♫</span> Empezar con música</button>
+    <button id="silent">Sin música</button>
+  </div>
+</section>
+<button id="meteor" hidden aria-label="Pedir un deseo a la estrella fugaz">
+  <svg viewBox="0 0 60 60" aria-hidden="true">
+    <path fill="#fffce4" stroke="#ffdb7d" d="M30 4Q33 27 53 30Q33 32 30 56Q27 32 7 30Q27 27 30 4"/>
+  </svg>
+</button>
+<div id="wishMessage" hidden role="status">
+  <strong>Pide un deseo, Jackeline…</strong>
+  <p>Yo ya pedí el mío.<br>Ojalá volvamos a coincidir.</p>
+</div>
+<section id="start" hidden>
+<div class="title">
+<small>Un café bajo las estrellas</small>
+<h1>Jackeline,</h1>
+<p id="greeting" aria-live="polite">tengo una pequeña sorpresa para ti</p>
+</div>
+<button id="openGift"><span aria-hidden="true">✧</span> Abrir mi regalo</button>
+</section>
+<section id="unwrap" class="night" hidden aria-label="El regalo de Jackeline">
+  <div class="boxScene" aria-hidden="true">
+    <div class="shine"></div>
+    <div class="box">
+      <div class="side"><i>❄︎</i><i>❄︎</i></div>
+      <div class="lid">
+        <svg class="bow" viewBox="0 0 400 178">
+          <defs>
+            <linearGradient id="satin" x2="0" y2="1">
+              <stop stop-color="#fffaad"/><stop offset=".32" stop-color="#f4a02a"/>
+              <stop offset=".55" stop-color="#ffe890"/><stop offset="1" stop-color="#a7430b"/>
+            </linearGradient>
+            <linearGradient id="goldKnot">
+              <stop stop-color="#aa4508"/><stop offset=".38" stop-color="#fff6a6"/>
+              <stop offset=".78" stop-color="#ffc342"/><stop offset="1" stop-color="#9a3903"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#satin)" stroke-width="35">
+            <path class="ribbon" pathLength="1" d="M30 131 Q90 91 198 103 C169 78 98 -10 70 41 S128 103 198 103"/>
+            <path class="ribbon" pathLength="1" d="M370 131 Q310 91 202 103 C231 78 302 -10 330 41 S272 103 202 103"/>
+          </g>
+          <rect class="knot" x="170" y="75" width="60" height="53" rx="16" fill="url(#goldKnot)"/>
+        </svg>
+      </div>
+    </div>
+    <div id="flutter"></div>
+  </div>
+  <div class="delivery">
+    <button id="envelope" aria-label="Abrir la carta de Jackeline" disabled>
+      <span class="paper"></span>
+      <span class="flap"></span>
+      <span class="wax" aria-hidden="true">♥</span>
+      <span class="address">Para Jackeline</span>
+      <span class="sender">De Julio</span>
+    </button>
+    <p>Toca el sello para abrir la carta</p>
+  </div>
+  <button id="skip">Ir al sobre ›</button>
+</section>
+<section id="letter" class="night" hidden aria-label="Carta para Jackeline">
+  <div id="reading" tabindex="-1">
+    <article>
+      <small><time datetime="2026-12-24">24 de diciembre de 2026</time></small>
+      <div class="stationery">
+        <header>
+          <h2>Querida Jackeline,</h2>
+          <button class="cactus" aria-controls="hug-letter" aria-expanded="false" aria-label="Abrazar al cactus de peluche">
+          <img class="plush" src="cactus.svg" alt="Un cactus redondito de peluche, verde, con espinitas negras y una sonrisa, en su maceta">
+          <span aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+        </button>
+        </header>
+        <p class="hug" id="hug-letter" hidden role="status">Aunque tenga espinitas, también sé dar abrazos. Me mandaron a darte uno muy especial. ♥</p>
+        <div id="words">
+          <p>Me encantaba cuando me contabas cómo iba tu día. Todavía hay tardes en las que me dan ganas de escribirte para saber cómo te fue.</p>
+          <p>Quizá nunca te lo dije, pero con solo contarme tu día, me hacías más bonito el mío.</p>
+          <p>A veces me acuerdo de cuando iba a traerte. Me gustaba tener ese ratito contigo, aunque se me hiciera cortito.</p>
+          <p class="wish">Esta Nochebuena, lo que más deseo es que disfrutes cada ratito con tu abuelita. Que les sobre tiempo para platicar, reírse juntas y darse un abrazo de esos que uno quisiera que duraran para siempre.
+            <button id="openAlbum" aria-haspopup="dialog"><svg viewBox="0 0 28 22" aria-hidden="true"><path d="M14 5Q8 1 2 3v15q6-2 12 2 6-4 12-2V3q-6-2-12 2v15"/></svg>Un libro para las dos</button>
+          </p>
+          <p>Ojalá el año que viene te dé muchos motivos para sonreír. Y ojalá un día de estos volvamos a platicar sin estar pendientes de la hora.</p>
+          <p class="christmas">Feliz Navidad, Jackeline. Te quiero mucho. <span aria-hidden="true">♥</span></p>
+          <footer>Con mucho cariño,<br><em>Julio <span aria-hidden="true">♥</span></em></footer>
+        </div>
+      </div>
+      <button id="next">Leer todo</button>
+    </article>
+  </div>
+</section>
+<section id="postcard" class="night" hidden aria-label="La posdata">
+  <div class="ticket">
+    <div class="ticketArt">
+      <button class="cactus" aria-controls="hug-postcard" aria-expanded="false" aria-label="Abrazar al cactus de peluche">
+          <img class="plush" src="cactus.svg" alt="El cactus sonriente de peluche bajo las estrellas">
+          <span aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+        </button>
+    </div>
+    <div class="invitation">
+      <p class="hug" id="hug-postcard" hidden role="status">Aunque tenga espinitas, también sé dar abrazos. Me mandaron a darte uno muy especial. ♥</p>
+        <small>Posdata para Jackeline</small>
+      <h2>Vale por un café<br> bajo las estrellas</h2>
+      <p>Tú eliges el café. Yo elijo el lugar y llevo todas las ganas de verte.</p>
+      <div class="validity">Sin fecha de caducidad <span>♥</span></div>
+    </div>
+    <div class="stub">
+      <button id="backLetter">Volver a leer</button>
+      <button id="finale">Mirar el cielo ✦</button>
+    </div>
+  </div>
+</section>
+<section id="closing" hidden aria-label="Las dos tazas">
+  <div class="duet">
+    <div class="portrait">
+      <img id="cups" loading="lazy" decoding="async" width="1200" height="800" src="postal.webp" alt="El zorrito ha preparado dos tazas de café, una roja y otra de color crema.">
+      <span aria-hidden="true">♡</span>
+      <span aria-hidden="true">♡</span>
+    </div>
+    <div class="verses">
+      <small>Para Jackeline</small>
+      <p data-at="1.2">Una para mí…</p>
+      <p data-at="3.5">Y la otra, por si acaso.</p>
+      <p data-at="6.8">Si preguntas por qué hice de más…</p>
+      <p data-at="10.4">Le echaré la culpa al frío.</p>
+    </div>
+  </div>
+  <button id="skipClosing">Ver fuegos artificiales ✦</button>
+</section>
+<section id="end" hidden>
+<div class="title">
+  <small>Feliz Navidad,</small>
+  <h1>Jackeline.</h1>
+  <p id="farewell" aria-live="polite">Que nunca te falten motivos para sonreír. ♥</p>
+</div>
+<div class="endActions">
+  <button id="watch" aria-haspopup="dialog">▶ &nbsp;Ver postal</button>
+  <button id="again">↻ &nbsp; Volver a empezar</button>
+</div>
+</section>
+<section id="goodbye" hidden aria-label="Despedida">
+  <div class="title">
+    <p>Gracias por regalarme un ratito de tu Navidad.</p>
+    <h2>Cuídate mucho, Jackeline.</h2>
+    <p>Y si algún día se te antoja un café…<br>Mi invitación sigue en pie. <span aria-hidden="true">♥</span></p>
+  </div>
+  <button id="returnSky">Volver al cielo ✦</button>
+</section>
+</main>
+<dialog id="film" aria-label="La postal del zorrito para Jackeline">
+  <video id="shortFilm" playsinline controls preload="none" src="postal.mp4"
+    aria-label="El zorrito presenta una taza de café en una postal que dice «Para Jackeline. ¡Te quiero mucho! Feliz Navidad»"></video>
+  <p id="filmError" role="status" hidden>No se pudo reproducir la postal.</p>
+  <button id="filmSound" hidden>Activar sonido ♫</button>
+  <button id="closeFilm" autofocus>Volver al cielo ✦</button>
+</dialog>
+<dialog id="workshop" aria-labelledby="workshopTitle">
+  <div class="workshopTools">
+    <button id="workshopMusic" aria-label="Música" aria-pressed="false">♫</button>
+    <h2 id="workshopTitle">El taller del zorrito</h2>
+    <button id="closeWorkshop" aria-label="Cerrar el taller" autofocus>×</button>
+  </div>
+  <div class="storybook">
+    <div class="illustrationLeaf">
+      <div id="workshopArt" role="img"></div>
+    </div>
+    <div class="writingLeaf">
+      <div id="thread" aria-hidden="true"></div>
+      <div id="workshopText" aria-live="polite" aria-atomic="true">
+        <h3></h3>
+        <p></p>
+      </div>
+      <div class="pageTurns">
+        <button id="previousPage" aria-label="Página anterior">‹</button>
+        <span id="pageNumber"></span>
+        <button id="nextPage" aria-label="Página siguiente">›</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="starryNight" aria-labelledby="skyTitle">
+  <div class="lookout" aria-hidden="true"></div>
+  <div id="stardust" aria-hidden="true"></div>
+  <div class="skyBar">
+    <button id="starsMusic" aria-label="Música" aria-pressed="false">♫</button>
+    <h2 id="skyTitle">Tu constelación</h2>
+    <button id="closeStars" aria-label="Volver al paisaje">×</button>
+  </div>
+  <div class="skyStory">
+    <div id="skyMap">
+      <div id="starChart" role="group" aria-label="Nueve estrellas con mensajes">
+        <svg id="threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="starCount" aria-hidden="true"></div>
+        <button id="joinStars" hidden aria-label="Unir las nueve estrellas">Unir ✧</button>
+      </div>
+      <div id="skyMessage" role="status" aria-atomic="true"></div>
+    </div>
+    <div id="skySignature" hidden>
+      <div class="signatureHead">Un pedacito de mi cielo para ti</div>
+      <svg id="skyWriting" viewBox="0 0 618 216" role="img" aria-label="Jackeline">
+        <g id="ink">
+          <!-- Una sola línea desde el remate de la J hasta la última e. -->
+          <path d="M53 82 C23 78 42 44 90 36 C133 28 161 39 176 24
+            C137 33 122 82 104 127 C91 161 72 182 47 179
+            C14 175 26 144 63 133 C87 126 112 121 142 99
+            C155 89 165 92 164 101 C154 80 125 102 121 125
+            C116 151 146 143 166 97 C157 119 145 158 185 118
+            C202 99 208 92 215 95 C225 99 210 115 212 106
+            C216 84 186 97 182 123 C178 149 211 145 240 103
+            C263 71 285 33 273 34 C257 34 237 91 222 140
+            C236 102 264 87 267 99 C270 110 253 116 243 116
+            C258 117 241 162 286 121
+            C319 118 323 89 308 94 C289 99 274 135 297 139
+            C325 144 370 63 371 43 C374 20 353 40 339 83
+            C314 151 338 155 385 95 C365 138 377 156 416 99
+            L402 139 C415 111 445 82 446 99 C447 109 417 160 469 120
+            C502 116 505 88 491 94 C469 100 457 134 479 139
+            C503 145 524 113 556 121 C571 125 577 131 583 127"/>
+          <path d="M392 74 L395 68"/>
+          <path d="M168 171 C245 152 322 160 419 168 C474 172 516 160 527 146"/>
+        </g>
+        <g id="skyGems" aria-hidden="true"></g>
+        <g id="penStar" aria-hidden="true"><path d="M0 -17 Q2 -2 14 0 Q2 2 0 17 Q-2 2 -14 0 Q-2 -2 0 -17"/></g>
+      </svg>
+      <p>Si alguna noche te preguntas si me acuerdo de ti… hasta las estrellas se aprendieron tu nombre. <span>♥</span></p>
+      <div class="skyActions">
+        <button id="readStars">Leer de nuevo</button>
+        <button id="returnStars">Volver al paisaje</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="familyBook" aria-label="Un libro para Jackeline y su abuelita">
+  <div class="albumBar">
+    <button id="albumMusic" aria-label="Música" aria-pressed="false">♫</button>
+    <span id="albumHint">24 de diciembre</span>
+    <button id="albumClose" aria-label="Cerrar el libro">×</button>
+  </div>
+  <div id="albumStage">
+    <button id="albumCover" class="albumCover" aria-label="Abrir el libro para Jackeline y su abuelita" autofocus>
+      <span class="coverText">Para Jackeline<br>y su abuelita</span>
+      <span class="coverHouse" aria-hidden="true"></span>
+      <span class="openLabel">Abrir el libro <b aria-hidden="true">✧</b></span>
+    </button>
+    <div id="albumSpread" class="albumSpread" hidden>
+      <div class="albumLeft">
+        <div id="paperArt" class="paperArt" role="img"></div>
+      </div>
+      <div class="albumRight">
+        <div class="flourish" aria-hidden="true">✦ ♥ ✦</div>
+        <div id="albumWords" class="albumWords" aria-live="polite" aria-atomic="true">
+          <h3></h3>
+          <p class="dedication"></p>
+          <p class="prompt"></p>
+        </div>
+        <div class="albumNav">
+          <button id="albumPrev" aria-label="Página anterior">‹</button>
+          <span id="albumNo" class="albumNo"></span>
+          <button id="albumNext" aria-label="Página siguiente">›</button>
+        </div>
+      </div>
+      <button id="albumRibbon" class="albumRibbon" aria-label="Descubrir una pregunta para las dos" aria-controls="albumWords" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 32 48">
+          <path d="M3 0h26v46L16 37 3 46Z" fill="#82182e"/>
+          <path d="M5 1v41l11-8 11 8V1" fill="none" stroke="#f2c275" stroke-dasharray="1.6 1.1"/>
+          <path fill="#ffe1a2" d="M16 15C9 7 3 18 16 27 29 18 23 7 16 15Z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
