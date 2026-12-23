@@ -18,10 +18,58 @@
 <link rel="preload" as="image" href="movil.webp" media="(max-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="noche.webp" media="(aspect-ratio > 1/1)">
 <link rel="preload" as="image" href="zorrito.webp">
-<link rel="preload" as="image" href="cafe.webp">
+<link rel="preload" as="image" href="cafe.webp" fetchpriority="low">
 <link rel="icon" type="image/svg+xml" href="cactus.svg">
 <link rel="preload" as="font" href="dancing-script.woff2" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#101541">
+<!-- La bienvenida debe funcionar incluso si falla uno de los archivos externos. -->
+<style>
+  html {background:#060c39}
+  main[inert] :is(.choices,#music) {display:none}
+  #startup {
+    position:fixed;z-index:10;left:50%;transform:translateX(-50%);
+    bottom:max(4%,env(safe-area-inset-bottom));width:max-content;max-width:94%;
+    text-align:center;color:#ffedc4;font:italic 18px/1.4 Georgia,serif;
+    background:#080e36ed;border:1px solid #ffdf9f80;border-radius:24px;
+    padding:10px 18px;
+  }
+  #startup button {display:block;margin:8px auto 0;padding:10px 20px;
+    border-radius:25px;border:1px solid #fff1cf;background:#ffdf9f;color:#321b30;font:bold 16px Georgia,serif}
+  #startup button[hidden] {display:none}
+</style>
+<script>
+  // Los scripts diferidos se ejecutan en orden antes de DOMContentLoaded.
+  // No esperar a que se descarguen la canción, el video ni las otras escenas.
+  (() => {
+    let failed = false
+    function onError(event) {
+      const el = event.target
+      if (el.tagName === 'SCRIPT' || el.rel === 'stylesheet' ||
+          (event.filename && Array.from(document.scripts).some(s => s.src === event.filename))) {
+        failed = true
+      }
+    }
+    function offerRetry(message) {
+      const label = document.getElementById('startupText')
+      if (!label) return
+      label.textContent = message
+      document.getElementById('retryStart').hidden = false
+    }
+    const timer = setTimeout(() => offerRetry('La sorpresa tarda un poquito más…'), 12000)
+    window.addEventListener('error', onError, true)
+    document.addEventListener('DOMContentLoaded', () => {
+      clearTimeout(timer)
+      window.removeEventListener('error', onError, true)
+      const panel = document.getElementById('startup')
+      if (failed || !document.getElementById('begin').onclick || typeof playSong !== 'function') {
+        offerRetry('No se pudo cargar la sorpresa.')
+        return
+      }
+      document.querySelector('main').removeAttribute('inert')
+      panel.remove()
+    }, {once:true})
+  })()
+</script>
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="zorrito.css">
 <link rel="stylesheet" href="cafe.css">
@@ -32,15 +80,20 @@
 <link rel="stylesheet" href="taller.css">
 <link rel="stylesheet" href="libro.css">
 <link rel="stylesheet" href="estrellas.css">
-<script defer src="cuento.js"></script>
-<script defer src="musica.js"></script>
+<script defer fetchpriority="high" src="cuento.js"></script>
+<script defer fetchpriority="high" src="musica.js"></script>
 <script defer src="taller.js"></script>
 <script defer src="libro-3d.js"></script>
 <script defer src="libro.js"></script>
 <script defer src="estrellas.js"></script>
 </head>
 <body>
-<main class="sleeping">
+<div id="startup">
+  <span id="startupText" role="status">✦ Preparando tu sorpresa…</span>
+  <button id="retryStart" hidden onclick="location.reload()">Volver a intentar</button>
+  <noscript>Activa JavaScript para abrir la tarjeta.</noscript>
+</div>
+<main class="sleeping" inert>
 <button id="sky" aria-label="Dibujar un corazón de estrellas en el cielo">
   <svg viewBox="-12 -12 124 114" aria-hidden="true" focusable="false">
     <defs>
